@@ -1,0 +1,16 @@
+# Test case: all-images-must-start-gcr-domain
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: non-gcr-image
+  namespace: default
+  labels:
+    test-case: all-images-must-start-gcr-domain
+spec:
+  containers:
+  - name: app
+    image: docker.io/nginx:1.25
+  - name: sidecar
+    image: alpine:3.18

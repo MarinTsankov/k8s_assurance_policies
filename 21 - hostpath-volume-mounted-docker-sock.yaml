@@ -1,0 +1,22 @@
+# Test case: hostpath-volume-mounted-docker-sock
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-docker-sock
+  namespace: default
+  labels:
+    test-case: hostpath-volume-mounted-docker-sock
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    volumeMounts:
+    - name: docker-sock
+      mountPath: /var/run/docker.sock
+  volumes:
+  - name: docker-sock
+    hostPath:
+      path: /var/run/docker.sock
+      type: Socket

@@ -1,0 +1,18 @@
+# Test case: net-raw-capability-added
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: net-raw-capability
+  namespace: default
+  labels:
+    test-case: net-raw-capability-added
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    securityContext:
+      capabilities:
+        add:
+        - NET_RAW

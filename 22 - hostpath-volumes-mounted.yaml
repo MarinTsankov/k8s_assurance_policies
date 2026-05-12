@@ -1,0 +1,28 @@
+# Test case: hostpath-volumes-mounted
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-volumes-mounted
+  namespace: default
+  labels:
+    test-case: hostpath-volumes-mounted
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    volumeMounts:
+    - name: host-logs
+      mountPath: /host/logs
+    - name: host-tmp
+      mountPath: /host/tmp
+  volumes:
+  - name: host-logs
+    hostPath:
+      path: /var/log
+      type: Directory
+  - name: host-tmp
+    hostPath:
+      path: /tmp
+      type: Directory

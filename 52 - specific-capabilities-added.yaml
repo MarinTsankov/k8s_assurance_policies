@@ -1,0 +1,23 @@
+# Test case: specific-capabilities-added
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: specific-capabilities-added
+  namespace: default
+  labels:
+    test-case: specific-capabilities-added
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    securityContext:
+      capabilities:
+        add:
+        - NET_ADMIN
+        - SYS_TIME
+        - CHOWN
+        - FOWNER
+        drop:
+        - NET_RAW

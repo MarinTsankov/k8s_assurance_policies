@@ -1,0 +1,16 @@
+# Test case: access-to-host-process
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: host-process-access
+  namespace: default
+  labels:
+    test-case: access-to-host-process
+spec:
+  hostPID: true
+  shareProcessNamespace: true
+  containers:
+  - name: app
+    image: nginx:latest

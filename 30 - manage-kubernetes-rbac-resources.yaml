@@ -1,0 +1,19 @@
+# Test case: manage-kubernetes-rbac-resources
+# ============================================================
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manage-rbac-resources
+  labels:
+    test-case: manage-kubernetes-rbac-resources
+rules:
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - roles
+  - rolebindings
+  - clusterroles
+  - clusterrolebindings
+  verbs:
+  - '*'

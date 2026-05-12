@@ -1,0 +1,30 @@
+# Test case: workloads-in-default-namespace
+# ============================================================
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workload-in-default-namespace
+  namespace: default
+  labels:
+    test-case: workloads-in-default-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: default-ns-workload
+  template:
+    metadata:
+      labels:
+        app: default-ns-workload
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.25
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi

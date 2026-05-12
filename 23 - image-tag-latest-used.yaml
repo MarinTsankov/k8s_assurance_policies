@@ -1,0 +1,16 @@
+# Test case: image-tag-latest-used
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: image-tag-latest
+  namespace: default
+  labels:
+    test-case: image-tag-latest-used
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+  - name: sidecar
+    image: busybox

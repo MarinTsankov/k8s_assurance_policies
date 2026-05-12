@@ -1,0 +1,25 @@
+# Test case: non-core-volume-types-used
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: non-core-volume-types
+  namespace: default
+  labels:
+    test-case: non-core-volume-types-used
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    volumeMounts:
+    - name: ceph-vol
+      mountPath: /ceph-data
+  volumes:
+  - name: ceph-vol
+    cephfs:
+      monitors:
+      - 10.16.154.78:6789
+      user: admin
+      secretRef:
+        name: ceph-secret

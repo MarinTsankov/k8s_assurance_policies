@@ -1,0 +1,16 @@
+# Test case: can-elevate-its-own-privileges
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: privilege-escalation
+  namespace: default
+  labels:
+    test-case: can-elevate-its-own-privileges
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    securityContext:
+      allowPrivilegeEscalation: true

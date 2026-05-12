@@ -1,0 +1,42 @@
+# Test case: manage-all-resources
+# ============================================================
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manage-all-resources-sa
+  namespace: test-policies
+  labels:
+    test-case: manage-all-resources
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manage-all-resources
+  labels:
+    test-case: manage-all-resources
+rules:
+- apiGroups:
+  - '*'
+  resources:
+  - '*'
+  verbs:
+  - '*'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: manage-all-resources-binding
+  labels:
+    test-case: manage-all-resources
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: manage-all-resources
+subjects:
+- kind: ServiceAccount
+  name: superuser
+  namespace: test-policies
+- kind: ServiceAccount
+  name: manage-all-resources-sa
+  namespace: test-policies

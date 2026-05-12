@@ -1,0 +1,14 @@
+# Test case: all-images-must-start-ecr-domain
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: non-ecr-image
+  namespace: test-policies
+  labels:
+    test-case: all-images-must-start-ecr-domain
+spec:
+  containers:
+  - name: app
+    image: docker.io/nginx:1.25

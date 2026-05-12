@@ -1,0 +1,17 @@
+# Test case: seccomp-policies-disabled
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: seccomp-disabled
+  namespace: test-policies
+  labels:
+    test-case: seccomp-policies-disabled
+spec:
+  securityContext:
+    seccompProfile:
+      type: Unconfined
+  containers:
+  - name: app
+    image: nginx:latest

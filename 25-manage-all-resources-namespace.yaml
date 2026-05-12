@@ -1,0 +1,44 @@
+# Test case: manage-all-resources-namespace
+# ============================================================
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manage-all-resources-namespace-sa
+  namespace: test-policies
+  labels:
+    test-case: manage-all-resources-namespace
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: manage-all-namespace-resources
+  namespace: test-policies
+  labels:
+    test-case: manage-all-resources-namespace
+rules:
+- apiGroups:
+  - '*'
+  resources:
+  - '*'
+  verbs:
+  - '*'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: manage-all-namespace-resources-binding
+  namespace: test-policies
+  labels:
+    test-case: manage-all-resources-namespace
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: manage-all-namespace-resources
+subjects:
+- kind: ServiceAccount
+  name: ns-admin
+  namespace: test-policies
+- kind: ServiceAccount
+  name: manage-all-resources-namespace-sa
+  namespace: test-policies

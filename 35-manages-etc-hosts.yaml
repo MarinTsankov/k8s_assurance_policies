@@ -1,0 +1,22 @@
+# Test case: manages-etc-hosts
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: manages-etc-hosts
+  namespace: test-policies
+  labels:
+    test-case: manages-etc-hosts
+spec:
+  hostAliases:
+  - ip: 127.0.0.1
+    hostnames:
+    - custom.local
+    - override.internal
+  - ip: 10.0.0.5
+    hostnames:
+    - db.internal
+  containers:
+  - name: app
+    image: nginx:latest

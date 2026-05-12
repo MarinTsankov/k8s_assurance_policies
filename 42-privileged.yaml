@@ -1,0 +1,16 @@
+# Test case: privileged
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: privileged-container
+  namespace: test-policies
+  labels:
+    test-case: privileged
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    securityContext:
+      privileged: true

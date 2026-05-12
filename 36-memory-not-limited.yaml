@@ -1,0 +1,17 @@
+# Test case: memory-not-limited
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-not-limited
+  namespace: test-policies
+  labels:
+    test-case: memory-not-limited
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    resources:
+      requests:
+        memory: 64Mi

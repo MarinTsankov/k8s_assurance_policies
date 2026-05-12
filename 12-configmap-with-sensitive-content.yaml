@@ -1,0 +1,15 @@
+# Test case: configmap-with-sensitive-content
+# ============================================================
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap-with-sensitive-content
+  namespace: test-policies
+  labels:
+    test-case: configmap-with-sensitive-content
+data:
+  TOKEN: ghp_ExampleGitHubPersonalAccessToken1234
+  password: P@ssw0rd123!
+  connection_string: Server=myserver;Database=mydb;User Id=admin;Password=secret;
+  oauth_client_secret: aBcDeFgHiJkLmNoPqRsTuVwXyZ

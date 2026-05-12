@@ -1,0 +1,20 @@
+# Test case: service-with-external-ip
+# ============================================================
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-with-external-ip
+  namespace: test-policies
+  labels:
+    test-case: service-with-external-ip
+spec:
+  selector:
+    app: my-app
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8080
+  externalIPs:
+  - 192.168.1.100
+  - 10.0.0.50

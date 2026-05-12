@@ -1,0 +1,18 @@
+# Test case: container-images-from-public-registries
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: public-registry-images
+  namespace: test-policies
+  labels:
+    test-case: container-images-from-public-registries
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.25
+  - name: redis
+    image: redis:7.0
+  - name: alpine
+    image: docker.io/alpine:3.18

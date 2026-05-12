@@ -1,0 +1,50 @@
+# Test case: exec-into-pods
+# ============================================================
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: exec-into-pods-sa
+  namespace: test-policies
+  labels:
+    test-case: exec-into-pods
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: exec-into-pods
+  labels:
+    test-case: exec-into-pods
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods/exec
+  verbs:
+  - create
+  - get
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: exec-into-pods-binding
+  labels:
+    test-case: exec-into-pods
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: exec-into-pods
+subjects:
+- kind: ServiceAccount
+  name: pod-exec-user
+  namespace: test-policies
+- kind: ServiceAccount
+  name: exec-into-pods-sa
+  namespace: test-policies

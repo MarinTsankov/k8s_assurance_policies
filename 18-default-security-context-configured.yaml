@@ -1,0 +1,14 @@
+# Test case: default-security-context-configured
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: default-security-context
+  namespace: test-policies
+  labels:
+    test-case: default-security-context-configured
+spec:
+  containers:
+  - name: app
+    image: nginx:latest

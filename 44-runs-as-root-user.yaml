@@ -1,0 +1,17 @@
+# Test case: runs-as-root-user
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: runs-as-root
+  namespace: test-policies
+  labels:
+    test-case: runs-as-root-user
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    securityContext:
+      runAsUser: 0
+      runAsNonRoot: false

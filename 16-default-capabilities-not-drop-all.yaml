@@ -1,0 +1,24 @@
+# Test case: default-capabilities-not-drop-all
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: capabilities-not-drop-all
+  namespace: test-policies
+  labels:
+    test-case: default-capabilities-not-drop-all
+spec:
+  containers:
+  - name: secure-container
+    image: nginx:latest
+    securityContext:
+      capabilities:
+        drop:
+        - ALL
+  - name: insecure-container
+    image: nginx:latest
+    securityContext:
+      capabilities:
+        drop:
+        - NET_RAW

@@ -1,0 +1,14 @@
+# Test case: default-capabilities-not-drop-any
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: capabilities-drop-none
+  namespace: test-policies
+  labels:
+    test-case: default-capabilities-not-drop-any
+spec:
+  containers:
+  - name: app
+    image: nginx:latest

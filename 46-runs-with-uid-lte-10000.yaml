@@ -1,0 +1,16 @@
+# Test case: runs-with-uid-lte-10000
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: runs-with-low-uid
+  namespace: test-policies
+  labels:
+    test-case: runs-with-uid-lte-10000
+spec:
+  securityContext:
+    runAsUser: 1000
+  containers:
+  - name: app
+    image: nginx:latest

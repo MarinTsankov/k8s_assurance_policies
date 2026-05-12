@@ -1,0 +1,17 @@
+# Test case: memory-requests-not-specified
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-requests-not-specified
+  namespace: test-policies
+  labels:
+    test-case: memory-requests-not-specified
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    resources:
+      limits:
+        memory: 128Mi

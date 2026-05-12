@@ -1,0 +1,14 @@
+# Test case: runtime-default-seccomp-profile-not-set
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-seccomp-profile
+  namespace: test-policies
+  labels:
+    test-case: runtime-default-seccomp-profile-not-set
+spec:
+  containers:
+  - name: app
+    image: nginx:latest

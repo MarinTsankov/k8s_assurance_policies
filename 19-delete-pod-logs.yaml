@@ -1,0 +1,44 @@
+# Test case: delete-pod-logs
+# ============================================================
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: delete-pod-logs-sa
+  namespace: test-policies
+  labels:
+    test-case: delete-pod-logs
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: delete-pod-logs
+  labels:
+    test-case: delete-pod-logs
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods/log
+  verbs:
+  - delete
+  - get
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: delete-pod-logs-binding
+  labels:
+    test-case: delete-pod-logs
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: delete-pod-logs
+subjects:
+- kind: ServiceAccount
+  name: log-manager
+  namespace: test-policies
+- kind: ServiceAccount
+  name: delete-pod-logs-sa
+  namespace: test-policies

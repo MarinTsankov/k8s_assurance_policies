@@ -1,0 +1,52 @@
+# Test case: manage-eks-iam-auth-configmap
+# ============================================================
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manage-eks-iam-auth-configmap-sa
+  namespace: test-policies
+  labels:
+    test-case: manage-eks-iam-auth-configmap
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: manage-eks-iam-configmap
+  namespace: kube-system
+  labels:
+    test-case: manage-eks-iam-auth-configmap
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  resourceNames:
+  - aws-auth
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: manage-eks-iam-configmap-binding
+  namespace: kube-system
+  labels:
+    test-case: manage-eks-iam-auth-configmap
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: manage-eks-iam-configmap
+subjects:
+- kind: ServiceAccount
+  name: eks-admin
+  namespace: kube-system
+- kind: ServiceAccount
+  name: manage-eks-iam-auth-configmap-sa
+  namespace: test-policies

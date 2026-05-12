@@ -1,0 +1,24 @@
+# Test case: unsafe-sysctl-options-set
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: unsafe-sysctl-options
+  namespace: test-policies
+  labels:
+    test-case: unsafe-sysctl-options-set
+spec:
+  securityContext:
+    sysctls:
+    - name: kernel.shm_rmid_forced
+      value: '1'
+    - name: net.core.somaxconn
+      value: '65535'
+    - name: kernel.msgmax
+      value: '65536'
+    - name: net.ipv4.tcp_syncookies
+      value: '0'
+  containers:
+  - name: app
+    image: nginx:latest

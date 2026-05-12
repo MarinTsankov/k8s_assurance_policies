@@ -1,0 +1,29 @@
+# Test case: kubernetes-resource-disallowed-volumes
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: disallowed-volumes
+  namespace: test-policies
+  labels:
+    test-case: kubernetes-resource-disallowed-volumes
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    volumeMounts:
+    - name: nfs-vol
+      mountPath: /nfs-data
+    - name: iscsi-vol
+      mountPath: /iscsi-data
+  volumes:
+  - name: nfs-vol
+    nfs:
+      server: nfs-server.example.com
+      path: /exports/data
+  - name: iscsi-vol
+    iscsi:
+      targetPortal: 10.0.0.1:3260
+      iqn: iqn.2024-01.com.example:storage
+      lun: 0

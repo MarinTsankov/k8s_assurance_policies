@@ -1,0 +1,18 @@
+# Test case: sys-admin-capability-added
+# ============================================================
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sys-admin-capability
+  namespace: test-policies
+  labels:
+    test-case: sys-admin-capability-added
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    securityContext:
+      capabilities:
+        add:
+        - SYS_ADMIN

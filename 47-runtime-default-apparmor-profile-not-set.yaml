@@ -1,0 +1,40 @@
+# Test case: runtime-default-apparmor-profile-not-set
+# ============================================================
+#
+# AppArmor configuration differs by Kubernetes version:
+#
+#   Kubernetes < 1.30  → enforced via pod annotation:
+#     container.apparmor.security.beta.kubernetes.io/<container-name>: runtime/default
+#     Detection: policy checks for the ABSENCE of this annotation.
+#
+#   Kubernetes >= 1.30 → enforced via securityContext.appArmorProfile:
+#     appArmorProfile:
+#       type: RuntimeDefault
+#     Detection: policy checks for the ABSENCE of this field.
+#
+# This pod intentionally omits BOTH mechanisms and triggers the violation
+# on any Kubernetes version:
+#   - On < 1.30 : no annotation present        → violation
+#   - On >= 1.30: no appArmorProfile field set  → violation
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-apparmor-profile
+  namespace: test-policies
+  labels:
+    test-case: runtime-default-apparmor-profile-not-set
+  annotations: {}
+  # VIOLATION (< 1.30): annotation
+  #   container.apparmor.security.beta.kubernetes.io/app: runtime/default
+  # is absent
+spec:
+  containers:
+  - name: app
+    image: nginx:latest
+    securityContext: {}
+    # VIOLATION (>= 1.30): appArmorProfile field is absent
+    # Compliant equivalent would be:
+    #   securityContext:
+    #     appArmorProfile:
+    #       type: RuntimeDefault
